@@ -212,14 +212,14 @@ export default function Footer() {
 
       <div className="px-[52px] py-4 flex justify-center items-center border-t border-fg/10 text-[11px] tracking-[0.1em] uppercase text-fg/45 max-md:px-6">
         <span>
-          Made by{" "}
+          Design &amp; developed by{" "}
           <a
-            href="https://j0e.dev"
+            href="https://softwarebosh.com"
             target="_blank"
             rel="noopener noreferrer"
             className="text-[#ff7a1a] hover:text-[#ff944d] transition-colors"
           >
-            J0E.DEV
+            softwarebosh.com
           </a>
         </span>
       </div>
