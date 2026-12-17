@@ -240,6 +240,27 @@ const STATIC_ROUTES = {
     excludedBecause:
       "Carries noindex. Asking a crawler to fetch a URL only to be told not to index it spends the budget twice.",
   },
+  /*
+   * The visitor's own wishlist, and the page a shared wishlist link opens.
+   * Both are lists of pieces that each have their own indexed page already;
+   * the shared form mints a URL per list, which is the search page's problem
+   * again. Noindex on both.
+   */
+  wishlist: {
+    path: "/wishlist",
+    sitemap: null,
+    excludedBecause: "Carries noindex. A personal list kept in the visitor's browser.",
+  },
+  wishlistShared: {
+    path: "/wishlist/shared",
+    sitemap: null,
+    excludedBecause: "Carries noindex. One URL per shared list, each a duplicate of product pages.",
+  },
+  apiWishlist: {
+    path: "/api/wishlist",
+    sitemap: null,
+    excludedBecause: "JSON handler.",
+  },
   ringBuilderVerify: {
     path: "/ring-builder/verify",
     sitemap: null,

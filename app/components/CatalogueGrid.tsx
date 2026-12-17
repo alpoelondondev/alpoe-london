@@ -84,6 +84,7 @@ export default function CatalogueGrid({
               cta="View Details"
               priority={i < 3}
               ariaLabel={`View ${t.title}`}
+              wishlistId={t.id}
             />
           ))}
         </div>

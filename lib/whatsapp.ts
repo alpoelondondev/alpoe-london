@@ -69,6 +69,15 @@ export function buildRingSpecUrl(spec: string): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(spec)}`;
 }
 
+/**
+ * A message with no recipient: WhatsApp opens its own contact picker and the
+ * visitor chooses who it goes to. Used to send a wishlist to friends — every
+ * other link in this file goes to the shop's number.
+ */
+export function buildWhatsAppShareUrl(message: string): string {
+  return `https://wa.me/?text=${encodeURIComponent(message)}`;
+}
+
 export function buildGeneralWhatsAppUrl(message?: string): string {
   const number = normalisePhone(SITE.whatsapp);
   if (!message) return `https://wa.me/${number}`;
