@@ -2,6 +2,7 @@
 
 import type { Product } from "@/lib/types";
 import { buildEnquiryUrl } from "@/lib/whatsapp";
+import WishlistButton from "./WishlistButton";
 
 export default function EnquireCTA({
   product,
@@ -27,6 +28,7 @@ export default function EnquireCTA({
       <p className="text-[11px] tracking-[0.14em] uppercase text-dim">
         Instant reply · Monday–Saturday · Hatton Garden showroom
       </p>
+      <WishlistButton id={product.id} title={product.title} variant="page" />
     </div>
   );
 }

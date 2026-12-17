@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import SearchTrigger from "./SearchTrigger";
+import WishlistLink from "./WishlistLink";
 import LiveTicker from "./LiveTicker";
 import type { TickerItem } from "@/lib/metal-prices";
 import LockupMark from "./LockupMark";
@@ -256,13 +257,17 @@ export default function Nav({
 
           {/* Booking is the one action the bar carries rather than another
               destination, so it keeps its place out here while the routes sit
-              behind the menu. */}
-          <Link
-            href={ROUTES.bookAppointment}
-            className="justify-self-end border border-accent px-5 py-2.5 text-[11px] tracking-[0.16em] uppercase text-accent transition hover:bg-accent hover:text-bg max-md:hidden"
-          >
-            Book
-          </Link>
+              behind the menu. The wishlist heart sits beside it, and stays on
+              a phone where Book is hidden. */}
+          <div className="flex items-center gap-4 justify-self-end">
+            <WishlistLink />
+            <Link
+              href={ROUTES.bookAppointment}
+              className="border border-accent px-5 py-2.5 text-[11px] tracking-[0.16em] uppercase text-accent transition hover:bg-accent hover:text-bg max-md:hidden"
+            >
+              Book
+            </Link>
+          </div>
         </div>
 
         {/* Search gets its own row under the lockup: a bar wide enough to

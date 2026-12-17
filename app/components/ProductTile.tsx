@@ -11,6 +11,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import WishlistButton from "./WishlistButton";
 
 // The single card used by every listing grid — brand pages, jewellery and search.
 // Photo on top, type below, CTA pinned to the bottom so tiles in a row line up
@@ -30,6 +31,7 @@ export default function ProductTile({
   badge,
   priority,
   ariaLabel,
+  wishlistId,
 }: {
   href: string;
   /** WhatsApp and other off-site targets open in a new tab. */
@@ -42,9 +44,15 @@ export default function ProductTile({
   badge?: ReactNode;
   priority?: boolean;
   ariaLabel?: string;
+  /**
+   * The product id, to put a heart on the tile. Drawn beside the link rather
+   * than inside it: a button inside a link is invalid markup and a screen
+   * reader would read the two as one control.
+   */
+  wishlistId?: string;
 }) {
   const className =
-    "group flex flex-col relative overflow-hidden border border-fg/[0.10] bg-fg/[0.04] transition hover:border-fg/25";
+    "group flex min-w-0 flex-1 flex-col relative overflow-hidden border border-fg/[0.10] bg-fg/[0.04] transition hover:border-fg/25";
 
   const inner = (
     <>
@@ -93,25 +101,29 @@ export default function ProductTile({
     </>
   );
 
-  if (external) {
-    return (
-      <a
-        href={href}
-        target="_blank"
-        rel="noopener noreferrer"
-        draggable={false}
-        className={className}
-        aria-label={ariaLabel}
-      >
-        {inner}
-      </a>
-    );
-  }
-
-  return (
+  const tile = external ? (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      draggable={false}
+      className={className}
+      aria-label={ariaLabel}
+    >
+      {inner}
+    </a>
+  ) : (
     <Link href={href} draggable={false} className={className} aria-label={ariaLabel}>
       {inner}
     </Link>
+  );
+
+  if (!wishlistId) return tile;
+  return (
+    <div className="relative flex">
+      {tile}
+      <WishlistButton id={wishlistId} title={title} />
+    </div>
   );
 }
 
