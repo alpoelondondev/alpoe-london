@@ -55,6 +55,7 @@ Environment variables the deployment needs:
 | `NEXT_PUBLIC_ASSETS_URL` | no | Already committed in `.env.production`; a host-level value overrides it. Unset entirely, the films 404 — they are not in `public/`. |
 | `NEXT_PUBLIC_WA_NUMBER` | no | Falls back to the number in `lib/site.ts`. |
 
+
 All four are `NEXT_PUBLIC_*`, so they are **inlined at build time**. Adding or
 changing one requires a redeploy — editing the value alone does nothing.
 
